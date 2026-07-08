@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TECH_OS 2026 | Architecture for the Neural Age</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Geist:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed": "#07006c",
+                    "surface-container-highest": "#2d3449",
+                    "tertiary": "#89ceff",
+                    "secondary-fixed": "#f0dbff",
+                    "tertiary-container": "#009ada",
+                    "surface": "#0b1326",
+                    "surface-container": "#171f33",
+                    "primary-fixed": "#e1e0ff",
+                    "background": "#0b1326",
+                    "surface-tint": "#c0c1ff",
+                    "on-error": "#690005",
+                    "on-primary-container": "#0d0096",
+                    "on-secondary": "#490080",
+                    "on-error-container": "#ffdad6",
+                    "inverse-surface": "#dae2fd",
+                    "surface-dim": "#0b1326",
+                    "on-secondary-fixed": "#2c0051",
+                    "secondary-fixed-dim": "#ddb7ff",
+                    "error": "#ffb4ab",
+                    "on-tertiary-fixed-variant": "#004c6e",
+                    "on-primary-fixed-variant": "#2f2ebe",
+                    "surface-variant": "#2d3449",
+                    "secondary-container": "#6f00be",
+                    "secondary": "#ddb7ff",
+                    "error-container": "#93000a",
+                    "surface-container-low": "#131b2e",
+                    "on-surface": "#dae2fd",
+                    "on-tertiary-fixed": "#001e2f",
+                    "surface-container-high": "#222a3d",
+                    "inverse-on-surface": "#283044",
+                    "primary-container": "#8083ff",
+                    "on-background": "#dae2fd",
+                    "outline": "#908fa0",
+                    "outline-variant": "#464554",
+                    "primary-fixed-dim": "#c0c1ff",
+                    "inverse-primary": "#494bd6",
+                    "on-secondary-container": "#d6a9ff",
+                    "surface-container-lowest": "#060e20",
+                    "on-tertiary-container": "#002d43",
+                    "tertiary-fixed": "#c9e6ff",
+                    "surface-bright": "#31394d",
+                    "on-tertiary": "#00344d",
+                    "on-surface-variant": "#c7c4d7",
+                    "on-secondary-fixed-variant": "#6900b3",
+                    "tertiary-fixed-dim": "#89ceff",
+                    "primary": "#c0c1ff",
+                    "on-primary": "#1000a9"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "section-padding": "clamp(4rem, 10vw, 10rem)",
+                    "unit": "4px",
+                    "gutter": "clamp(1.5rem, 4vw, 3rem)",
+                    "container-max": "1280px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Hanken Grotesk"],
+                    "label-md": ["Geist"],
+                    "headline-lg": ["Hanken Grotesk"],
+                    "headline-md": ["Hanken Grotesk"],
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "code": ["Geist"]
+            },
+            "fontSize": {
+                    "display-lg": ["clamp(3.5rem, 8vw, 5rem)", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800" }],
+                    "label-md": ["0.875rem", { "lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                    "headline-lg": ["clamp(2.5rem, 5vw, 3.5rem)", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                    "headline-md": ["2rem", { "lineHeight": "1.3", "fontWeight": "600" }],
+                    "body-lg": ["1.25rem", { "lineHeight": "1.6", "fontWeight": "400" }],
+                    "body-md": ["1rem", { "lineHeight": "1.6", "fontWeight": "400" }],
+                    "code": ["0.9rem", { "lineHeight": "1.5", "fontWeight": "400" }]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        :root {
+            --glass-bg: rgba(11, 19, 38, 0.4);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        .light {
+            --glass-bg: rgba(218, 226, 253, 0.4);
+            --glass-border: rgba(0, 0, 0, 0.1);
+        }
+
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+        }
+
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .scroll-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .ripple {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ripple-effect {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+            transform: scale(0);
+            animation: ripple-animation 0.6s linear;
+            pointer-events: none;
+        }
+
+        @keyframes ripple-animation {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        .mesh-gradient {
+            background: radial-gradient(at 0% 0%, #1000a9 0, transparent 50%),
+                        radial-gradient(at 50% 0%, #6f00be 0, transparent 50%),
+                        radial-gradient(at 100% 0%, #009ada 0, transparent 50%);
+            filter: blur(100px);
+            opacity: 0.15;
+            z-index: -1;
+        }
+
+        #loader {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: #0b1326;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.5s ease-out;
+        }
+
+        .loader-bar {
+            width: 200px;
+            height: 2px;
+            background: rgba(255,255,255,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .loader-progress {
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            background: #c0c1ff;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background selection:bg-primary selection:text-on-primary overflow-x-hidden">
+<!-- Loader -->
+<div id="loader">
+<div class="flex flex-col items-center gap-4">
+<span class="font-display-lg text-headline-md tracking-widest text-primary animate-pulse">TECH_OS</span>
+<div class="loader-bar">
+<div class="loader-progress" id="loaderProgress"></div>
+</div>
+</div>
+</div>
+<!-- Navigation Shell -->
+<nav class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" id="topNav">
+<div class="max-w-container-max mx-auto px-gutter py-4 flex justify-between items-center glass rounded-b-xl md:mt-4 md:rounded-xl">
+<a class="font-display-lg text-headline-md bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary" href="#">TECH_OS</a>
+<div class="hidden md:flex items-center gap-8 font-label-md text-label-md">
+<a class="text-on-surface/70 hover:text-primary transition-colors duration-300" href="#services">Services</a>
+<a class="text-on-surface/70 hover:text-primary transition-colors duration-300" href="#portfolio">Portfolio</a>
+<a class="text-on-surface/70 hover:text-primary transition-colors duration-300" href="#faq">FAQ</a>
+<a class="text-on-surface/70 hover:text-primary transition-colors duration-300" href="#contact">Contact</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full glass hover:scale-110 transition-transform" id="themeToggle">
+<span class="material-symbols-outlined text-primary" data-icon="dark_mode">dark_mode</span>
+</button>
+<button class="ripple hidden lg:block px-6 py-2 bg-primary text-on-primary font-label-md text-label-md rounded-full shadow-lg shadow-primary/20 hover:scale-105 active:scale-95 transition-all">
+                    Launch Portal
+                </button>
+<button class="md:hidden p-2">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+</div>
+</div>
+</nav>
+<main>
+<!-- Hero Section -->
+<section class="relative min-h-screen flex items-center pt-24 overflow-hidden">
+<!-- STITCH_SHADER_START:ANIMATION_3 class="absolute inset-0 w-full h-full opacity-60" -->
+<div class="absolute inset-0 w-full h-full opacity-60" style="display:block;">
+<canvas id="shader-canvas-ANIMATION_3" style="display:block;width:100%;height:100%"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('shader-canvas-ANIMATION_3');
+
+  // Sync the WebGL drawing-buffer size with the CSS-driven layout size.
+  // This fires on initial layout and whenever the element is resized.
+  function syncSize() {
+    const w = canvas.clientWidth  || 1280;
+    const h = canvas.clientHeight || 720;
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width  = w;
+      canvas.height = h;
+    }
+  }
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(syncSize).observe(canvas);
+  }
+  syncSize();
+
+  const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+  if (!gl) return;
+  const vs = `attribute vec2 a_position;
+varying vec2 v_texCoord;
+void main() {
+  v_texCoord = a_position * 0.5 + 0.5;
+  gl_Position = vec4(a_position, 0.0, 1.0);
+}`;
+  const fs = `precision highp float;
+varying vec2 v_texCoord;
+uniform float u_time;
+uniform vec2 u_resolution;
+
+void main() {
+    vec2 uv = v_texCoord;
+    
+    // Create organic moving noise
+    float t = u_time * 0.2;
+    vec3 color1 = vec3(0.04, 0.07, 0.15); // Dark blue
+    vec3 color2 = vec3(0.12, 0.15, 0.3);  // Muted purple
+    vec3 color3 = vec3(0.2, 0.05, 0.4);   // Deep violet
+    
+    float n1 = sin(uv.x * 3.0 + t) * cos(uv.y * 2.0 - t);
+    float n2 = sin(uv.y * 4.0 - t * 0.5) * cos(uv.x * 3.5 + t);
+    
+    vec3 color = mix(color1, color2, n1 * 0.5 + 0.5);
+    color = mix(color, color3, n2 * 0.3);
+    
+    // Add subtle grain
+    float grain = (fract(sin(dot(uv, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) * 0.05;
+    color += grain;
+    
+    gl_FragColor = vec4(color, 1.0);
+}`;
+  function cs(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    return s;
+  }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, cs(gl.VERTEX_SHADER, vs));
+  gl.attachShader(prog, cs(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  const pos = gl.getAttribLocation(prog, 'a_position');
+  gl.enableVertexAttribArray(pos);
+  gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+  const uTime = gl.getUniformLocation(prog, 'u_time');
+  const uRes = gl.getUniformLocation(prog, 'u_resolution');
+  const uMouse = gl.getUniformLocation(prog, 'u_mouse');
+
+  // u_mouse is in pixel coordinates matching u_resolution (ShaderToy convention).
+  // Shaders that need normalized coords should use: u_mouse / u_resolution.
+  let mouse = { x: canvas.width / 2, y: canvas.height / 2 };
+  window.addEventListener('mousemove', (event) => {
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width && rect.height) {
+      const nx = (event.clientX - rect.left) / rect.width;
+      const ny = 1.0 - (event.clientY - rect.top) / rect.height;
+      mouse.x = nx * canvas.width;
+      mouse.y = ny * canvas.height;
+    }
+  });
+
+  function render(t) {
+    if (typeof ResizeObserver === 'undefined') syncSize();
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    if (uTime) gl.uniform1f(uTime, t * 0.001);
+    if (uRes) gl.uniform2f(uRes, canvas.width, canvas.height);
+    if (uMouse) gl.uniform2f(uMouse, mouse.x, mouse.y);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    requestAnimationFrame(render);
+  }
+  render(0);
+})();
+</script>
+</div>
+<!-- STITCH_SHADER_END:ANIMATION_3 -->
+<div class="mesh-gradient absolute inset-0"></div>
+<div class="max-w-container-max mx-auto px-gutter relative z-10">
+<div class="max-w-3xl scroll-reveal">
+<span class="inline-block px-4 py-1 rounded-full glass text-primary font-label-md text-label-md mb-6">
+                        System Version 2026.04
+                    </span>
+<h1 class="font-display-lg text-display-lg mb-6 leading-tight">
+                        Architecture for the <span class="text-primary italic">Neural Age</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-10 max-w-xl">
+                        Building high-performance digital ecosystems with integrated intelligence. Scale your vision on the world's most advanced OS infrastructure.
+                    </p>
+<div class="flex flex-wrap gap-4">
+<button class="ripple px-8 py-4 bg-primary text-on-primary font-label-md text-label-md rounded-full shadow-2xl shadow-primary/40 hover:scale-105 active:scale-95 transition-all">
+                            Launch Portal
+                        </button>
+<button class="ripple px-8 py-4 glass text-on-surface font-label-md text-label-md rounded-full hover:bg-white/10 transition-all flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="play_circle">play_circle</span>
+                            Watch Demo
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<!-- About Us / Stats -->
+<section class="py-section-padding bg-surface-container-lowest relative overflow-hidden" id="about">
+<div class="max-w-container-max mx-auto px-gutter">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center scroll-reveal">
+<div class="p-8 glass rounded-3xl group hover:border-primary/50 transition-all">
+<div class="text-primary mb-4">
+<span class="material-symbols-outlined text-4xl" data-icon="groups">groups</span>
+</div>
+<div class="font-display-lg text-headline-lg mb-2">2M+</div>
+<div class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">Active Users</div>
+</div>
+<div class="p-8 glass rounded-3xl group hover:border-primary/50 transition-all">
+<div class="text-secondary mb-4">
+<span class="material-symbols-outlined text-4xl" data-icon="speed">speed</span>
+</div>
+<div class="font-display-lg text-headline-lg mb-2">99.9%</div>
+<div class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">System Uptime</div>
+</div>
+<div class="p-8 glass rounded-3xl group hover:border-primary/50 transition-all">
+<div class="text-tertiary mb-4">
+<span class="material-symbols-outlined text-4xl" data-icon="hub">hub</span>
+</div>
+<div class="font-display-lg text-headline-lg mb-2">400+</div>
+<div class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">Global Nodes</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Services -->
+<section class="py-section-padding relative" id="services">
+<div class="max-w-container-max mx-auto px-gutter">
+<div class="mb-16 scroll-reveal">
+<h2 class="font-display-lg text-headline-lg mb-4">Core Protocols</h2>
+<div class="w-20 h-1 bg-primary"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Service 1 -->
+<div class="scroll-reveal glass p-10 rounded-3xl hover:scale-105 transition-transform duration-500">
+<span class="material-symbols-outlined text-primary text-5xl mb-6" data-icon="psychology">psychology</span>
+<h3 class="font-headline-md text-headline-md mb-4">Neural Compute</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Self-optimizing infrastructure that learns from your traffic patterns to provide zero-latency scaling.</p>
+</div>
+<!-- Service 2 -->
+<div class="scroll-reveal glass p-10 rounded-3xl hover:scale-105 transition-transform duration-500">
+<span class="material-symbols-outlined text-secondary text-5xl mb-6" data-icon="encrypted">encrypted</span>
+<h3 class="font-headline-md text-headline-md mb-4">Quantum Security</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Post-quantum encryption layers ensuring your data remains sovereign against future computational threats.</p>
+</div>
+<!-- Service 3 -->
+<div class="scroll-reveal glass p-10 rounded-3xl hover:scale-105 transition-transform duration-500">
+<span class="material-symbols-outlined text-tertiary text-5xl mb-6" data-icon="settings_input_antenna">settings_input_antenna</span>
+<h3 class="font-headline-md text-headline-md mb-4">Edge Intelligence</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Global distribution of processing power that moves your application logic closer to the user than ever before.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Portfolio Bento Grid -->
+<section class="py-section-padding bg-surface-container-low" id="portfolio">
+<div class="max-w-container-max mx-auto px-gutter">
+<div class="mb-16 scroll-reveal text-center">
+<h2 class="font-display-lg text-headline-lg mb-4">Ecosystem Deployments</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Showcasing the frontiers of digital transformation.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6 scroll-reveal">
+<div class="md:col-span-2 md:row-span-2 group relative overflow-hidden rounded-3xl h-[400px] md:h-auto">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" data-alt="A futuristic hyper-modern skyscraper in a digital neon city, glowing with electric violet and cyan lights, shot from a low angle with a cinematic cinematic and atmospheric mood representing Project Aether." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDQZCoRQx2KMIz-ZNobg2L-3YEHml4ada12ACAziA0DGGAp9mziAvjQYtzAhseQkkb2NmDE7JQ3w7CzYUIHZi_Poq2xPe2W5pNhkXvcrzZ9PnAjcvchf2pnN8kgh5LoRH39l2FpIOwatVPXDDbZTIEUSHh6hnSmoyeGGhvHxwhAbSbmg6Nbw41jH_cfqYnIYcfGgfpxScDYifEJw9oJOnz00uRRhS5GXr4x-cZSsHZJKEbaEqPku_xFKEhLIlZEeE3R4uN4-8BH1wo')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60"></div>
+<div class="absolute bottom-0 left-0 p-8 text-white">
+<h3 class="font-headline-md text-headline-md mb-2">Project Aether</h3>
+<p class="font-label-md text-label-md opacity-80 uppercase tracking-widest">Global Virtualization</p>
+</div>
+</div>
+<div class="group relative overflow-hidden rounded-3xl h-[300px]">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" data-alt="Microscopic view of a glowing neural network with bioluminescent pulses of light, representating the V-OS project. Elegant, dark tech aesthetic with deep blue and purple tones." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBkfccWnDS9b4vdDvZ3L6DReS7byCHFUPV8CgZmxZC-Ab66yeueS_zCMGdpFtERoKuAzupXv0ivzlppV3UStdLdTwgZi_-6a3Ot5uZiDvW4ZnK-Nd8sp_tXQb7jWrZRmbLO3KdO_tytrnLFXPs0DlZHunFdigoJPRCRNH6oMcAWivFy-No2Re01iMKdx9tVR9u_BtDkMYtraczOfCB-Bv09f7lbOTenHbcDFWZ3pUDGnAIrLQJWwKuu8fy0eevUovIGTEzWwfhmXNY')"></div>
+<div class="absolute bottom-0 left-0 p-6 text-white">
+<h4 class="font-headline-md text-2xl mb-1">V-OS</h4>
+<p class="font-label-md text-xs opacity-70 uppercase tracking-widest">Core Intelligence</p>
+</div>
+</div>
+<div class="group relative overflow-hidden rounded-3xl h-[300px]">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" data-alt="A sleek glass server array in a white minimalist datacenter, illuminated by soft blue light, representing Quantum Bridge. High-key lighting, clean tech product photography style." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCHWZ72YV3TL4UHoo8gaRC7Mf4aBf-s25_-qtYGWWlE67r2z2KHXSIU40vy6XHIhhK5-W3tzED5k3KqGbsKElBWxNxjCQxLZLBtbuU6v2XBXqxqb6Sn4EwcxiImX8usjwTQ8KUQEFpWiHJjNiRfHJR6RnviO4j6qG_42UnRa_7RI-OLZc813ItjklOHkcLiViMCVJcPjjIUf0v3FFFAo61yxcQ2XkquUnwQYqrUeQXtC-4ba6U0u5aNg9Pf8AmfjcLJ8uwG0wczmCI')"></div>
+<div class="absolute bottom-0 left-0 p-6 text-white">
+<h4 class="font-headline-md text-2xl mb-1">Quantum Bridge</h4>
+<p class="font-label-md text-xs opacity-70 uppercase tracking-widest">Secure Interlink</p>
+</div>
+</div>
+<div class="md:col-span-2 group relative overflow-hidden rounded-3xl h-[300px]">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" data-alt="Abstract swirl of iridescent clouds and data particles floating in a dark cosmic space, representing Helix Cloud. Energetic, ethereal, and high-performance digital art style." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDqS7_LMLDbJM_9FxFObJvVG6BKlaQYDrYcH-gNInECt8lBpoOXqCXj5quMH_d8clt8XaGrJQ_3DreY1k0tZhxv2JG4x5EE4IWVKsm3eFMBorqDZj4WRqcsKhcZQPrBc04BBGgeoYq8ZsqI_hDKOVP8NtwfMPCoct13LczoDjZ_Klh-FZM8YFcCVvOHJk0nBoDv5HX97QzADXDi7Hv1A-LXegdFdweC-nUSyUk2M6qtHNC5ae0M1mJ-wA37JEbyxQpUdKGN6kYOkgA')"></div>
+<div class="absolute bottom-0 left-0 p-8 text-white">
+<h4 class="font-headline-md text-headline-md mb-2">Helix Cloud</h4>
+<p class="font-label-md text-label-md opacity-80 uppercase tracking-widest">Distributed Ledger</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Advantages -->
+<section class="py-section-padding">
+<div class="max-w-container-max mx-auto px-gutter">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12">
+<div class="scroll-reveal flex flex-col items-start gap-4">
+<div class="w-12 h-12 glass rounded-xl flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="trending_up">trending_up</span>
+</div>
+<h4 class="font-headline-md text-xl">Scalability</h4>
+<p class="font-body-md text-on-surface-variant">Engineered to grow from 1 to 1 billion requests per second without configuration.</p>
+</div>
+<div class="scroll-reveal flex flex-col items-start gap-4" style="transition-delay: 100ms;">
+<div class="w-12 h-12 glass rounded-xl flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+</div>
+<h4 class="font-headline-md text-xl">Security</h4>
+<p class="font-body-md text-on-surface-variant">Zero-trust architecture baked into the kernel of every deployment.</p>
+</div>
+<div class="scroll-reveal flex flex-col items-start gap-4" style="transition-delay: 200ms;">
+<div class="w-12 h-12 glass rounded-xl flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined" data-icon="bolt">bolt</span>
+</div>
+<h4 class="font-headline-md text-xl">Performance</h4>
+<p class="font-body-md text-on-surface-variant">Optimized for sub-millisecond execution times globally.</p>
+</div>
+<div class="scroll-reveal flex flex-col items-start gap-4" style="transition-delay: 300ms;">
+<div class="w-12 h-12 glass rounded-xl flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="support_agent">support_agent</span>
+</div>
+<h4 class="font-headline-md text-xl">Support</h4>
+<p class="font-body-md text-on-surface-variant">24/7 dedicated neural concierge for all enterprise clients.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Testimonials -->
+<section class="py-section-padding bg-surface-container-highest">
+<div class="max-w-container-max mx-auto px-gutter">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 scroll-reveal">
+<div class="glass p-10 rounded-3xl relative">
+<span class="material-symbols-outlined text-6xl text-primary/20 absolute top-6 right-6" data-icon="format_quote">format_quote</span>
+<p class="font-body-lg text-body-lg mb-8 italic">"TECH_OS transitioned our entire global supply chain to the neural age in less than a month. The performance gains were immediate and measurable."</p>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-cover bg-center border-2 border-primary" data-alt="Close-up portrait of a high-end tech executive, diverse and professional, in a high-tech modern office setting with soft bokeh background lighting." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDJNby75FSnmgdWXkRy6MBxpJ9QovZaJ5tQN1d39dti78YoYGODmS93mEEJn2-HbR9thn5x0t21kn03aebS8SzeS4dAhE5fwY8duymWblkreMfdzT20sz72cm4p5bLIYy8AFep44Oy6eun2bIL9B1zP0STHFKKaH9xYn-vB52Xvjg7I8fIFA5ZwCwR4GKbmZgZFXYReBR32cuZ2hVKpGaQf0MYtN5ESNJW1KLgxSiXRJaUZwtWvhF64Wl0wfqWoFoq6H1lej-lOf24')"></div>
+<div>
+<div class="font-headline-md text-lg">Elena Vance</div>
+<div class="font-label-md text-xs text-on-surface-variant">CTO, Nexus Corp</div>
+</div>
+</div>
+</div>
+<div class="glass p-10 rounded-3xl relative">
+<span class="material-symbols-outlined text-6xl text-primary/20 absolute top-6 right-6" data-icon="format_quote">format_quote</span>
+<p class="font-body-lg text-body-lg mb-8 italic">"The quantum-ready security features gave us the confidence to launch our most sensitive projects. Truly the architecture of the future."</p>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-cover bg-center border-2 border-secondary" data-alt="Portrait of a modern software architect with glasses, tech-wear aesthetic, against a minimalist industrial backdrop with moody blue lighting." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA3UwuRrsUTRGowBsz9a-UwbylN26T8fL1jlUeb6L9EuqM2mX9jR7f58NmuXCeJQ7VO5pYaell8upGuuWypuY1hxmNecOwan0OoYI8NQMLOU0sPe77OC6xQWlvpahydECA0OVtgjFXExy2tIcr4jiObETi-X8aTc1JtXgDsyZoC4dA_QWffMNSL_Qjiiqz4r1I1PheVUnwCfHAyQ3IwfoI7PYR4e_qOe4Tqyhlz27bjjYIvU6uzV-1SVKaG1J8hG_tq28vEZqHcPW0')"></div>
+<div>
+<div class="font-headline-md text-lg">Marcus Chen</div>
+<div class="font-label-md text-xs text-on-surface-variant">Lead Architect, Quantum Labs</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- FAQ -->
+<section class="py-section-padding" id="faq">
+<div class="max-w-3xl mx-auto px-gutter">
+<h2 class="font-display-lg text-headline-lg text-center mb-12 scroll-reveal">Technical Inquiries</h2>
+<div class="space-y-4">
+<!-- FAQ 1 -->
+<div class="scroll-reveal glass rounded-2xl overflow-hidden">
+<button class="w-full p-6 text-left flex justify-between items-center group active:bg-white/5 transition-colors" onclick="toggleFaq(this)">
+<span class="font-headline-md text-xl">How does Neural Compute handle peak traffic?</span>
+<span class="material-symbols-outlined transition-transform duration-300" data-icon="expand_more">expand_more</span>
+</button>
+<div class="faq-content max-h-0 overflow-hidden transition-all duration-300 px-6">
+<p class="pb-6 font-body-md text-on-surface-variant">Our neural engines predict traffic surges using historical data and global trends, pre-provisioning nodes before the request even hits our network. This ensures zero-latency scaling under any load.</p>
+</div>
+</div>
+<!-- FAQ 2 -->
+<div class="scroll-reveal glass rounded-2xl overflow-hidden">
+<button class="w-full p-6 text-left flex justify-between items-center group active:bg-white/5 transition-colors" onclick="toggleFaq(this)">
+<span class="font-headline-md text-xl">Is the Quantum Security layer compatible with legacy systems?</span>
+<span class="material-symbols-outlined transition-transform duration-300" data-icon="expand_more">expand_more</span>
+</button>
+<div class="faq-content max-h-0 overflow-hidden transition-all duration-300 px-6">
+<p class="pb-6 font-body-md text-on-surface-variant">Yes, our Quantum Bridge protocols act as a translation layer, providing high-performance encryption for legacy systems while keeping them isolated from modern threats.</p>
+</div>
+</div>
+<!-- FAQ 3 -->
+<div class="scroll-reveal glass rounded-2xl overflow-hidden">
+<button class="w-full p-6 text-left flex justify-between items-center group active:bg-white/5 transition-colors" onclick="toggleFaq(this)">
+<span class="font-headline-md text-xl">What are the deployment wait times?</span>
+<span class="material-symbols-outlined transition-transform duration-300" data-icon="expand_more">expand_more</span>
+</button>
+<div class="faq-content max-h-0 overflow-hidden transition-all duration-300 px-6">
+<p class="pb-6 font-body-md text-on-surface-variant">Standard deployments are instantaneous across our global edge nodes. Custom enterprise architectures typically go live within 48-72 hours of protocol approval.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact Section -->
+<section class="py-section-padding relative" id="contact">
+<div class="max-w-container-max mx-auto px-gutter">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+<div class="scroll-reveal">
+<h2 class="font-display-lg text-headline-lg mb-6">Initiate <span class="text-secondary">Connection</span></h2>
+<p class="font-body-lg text-on-surface-variant mb-10">Ready to build the future? Our technical liaisons are standing by to architect your solution.</p>
+<div class="space-y-6">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 glass rounded-full flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="mail">mail</span>
+</div>
+<div>
+<div class="font-label-md text-xs text-on-surface-variant uppercase">Email</div>
+<div class="font-headline-md text-lg">protocol@techos.io</div>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 glass rounded-full flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="call">call</span>
+</div>
+<div>
+<div class="font-label-md text-xs text-on-surface-variant uppercase">Direct Line</div>
+<div class="font-headline-md text-lg">+1 (888) OS-NEURAL</div>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 glass rounded-full flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined" data-icon="location_on">location_on</span>
+</div>
+<div>
+<div class="font-label-md text-xs text-on-surface-variant uppercase">Global Hub</div>
+<div class="font-headline-md text-lg">Level 99, Silicon Spire, Tokyo</div>
+</div>
+</div>
+</div>
+</div>
+<div class="scroll-reveal glass p-10 rounded-3xl">
+<form class="space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="font-label-md text-label-md px-1">Identity</label>
+<input class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all" placeholder="Your Name" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="font-label-md text-label-md px-1">Network Address</label>
+<input class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all" placeholder="email@domain.com" type="email"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="font-label-md text-label-md px-1">Protocol Type</label>
+<select class="w-full bg-surface-container-high border border-white/10 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all appearance-none">
+<option>Enterprise Architecture</option>
+<option>Quantum Security Audit</option>
+<option>Neural Node Partnership</option>
+<option>General Inquiry</option>
+</select>
+</div>
+<div class="space-y-2">
+<label class="font-label-md text-label-md px-1">Mission Details</label>
+<textarea class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all" placeholder="How can we assist your vision?" rows="4"></textarea>
+</div>
+<button class="ripple w-full py-4 bg-primary text-on-primary font-headline-md rounded-xl shadow-xl shadow-primary/20 hover:scale-[1.02] active:scale-95 transition-all">
+                                Send Transmission
+                            </button>
+</form>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest border-t border-white/5">
+<div class="max-w-container-max mx-auto px-gutter py-20">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12">
+<div class="col-span-1 md:col-span-1">
+<div class="font-display-lg text-headline-md text-on-surface mb-6">TECH_OS</div>
+<p class="font-body-md text-on-surface-variant mb-8">Engineering the backbone of the decentralized neural network.</p>
+<div class="flex gap-4">
+<a class="w-10 h-10 glass rounded-full flex items-center justify-center hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="public">public</span>
+</a>
+<a class="w-10 h-10 glass rounded-full flex items-center justify-center hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="terminal">terminal</span>
+</a>
+<a class="w-10 h-10 glass rounded-full flex items-center justify-center hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="share">share</span>
+</a>
+</div>
+</div>
+<div>
+<h5 class="font-label-md text-label-md text-primary uppercase tracking-widest mb-6">Resources</h5>
+<ul class="space-y-4 font-body-md text-on-surface-variant">
+<li><a class="hover:text-primary transition-colors" href="#">Documentation</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Neural API</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Whitepaper</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Status</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-label-md text-label-md text-primary uppercase tracking-widest mb-6">Company</h5>
+<ul class="space-y-4 font-body-md text-on-surface-variant">
+<li><a class="hover:text-primary transition-colors" href="#">Mission</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Portfolio</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Security Protocol</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Legal</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-label-md text-label-md text-primary uppercase tracking-widest mb-6">Newsletter</h5>
+<p class="font-body-md text-on-surface-variant mb-4">Stay updated with our weekly tech briefings.</p>
+<div class="flex gap-2">
+<input class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 focus:ring-1 focus:ring-primary outline-none" placeholder="Email" type="text"/>
+<button class="bg-primary text-on-primary p-2 rounded-lg"><span class="material-symbols-outlined" data-icon="send">send</span></button>
+</div>
+</div>
+</div>
+<div class="mt-20 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between gap-4 font-label-md text-xs text-on-surface-variant/50">
+<div>© 2026 TECH_OS Industries. High-Performance Digital Architecture.</div>
+<div class="flex gap-8">
+<a class="hover:text-on-surface transition-colors" href="#">Privacy Protocol</a>
+<a class="hover:text-on-surface transition-colors" href="#">Terms of Matrix</a>
+</div>
+</div>
+</div>
+</footer>
+<!-- Back to top -->
+<button class="fixed bottom-8 right-8 w-12 h-12 glass rounded-full flex items-center justify-center opacity-0 translate-y-10 transition-all duration-300 z-50 hover:scale-110" id="backToTop">
+<span class="material-symbols-outlined text-primary" data-icon="arrow_upward">arrow_upward</span>
+</button>
+<script>
+        // Loader Logic
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            const progress = document.getElementById('loaderProgress');
+            let width = 0;
+            const interval = setInterval(() => {
+                width += Math.random() * 30;
+                if (width >= 100) {
+                    width = 100;
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        loader.style.opacity = '0';
+                        setTimeout(() => loader.style.display = 'none', 500);
+                        // Trigger first reveals
+                        reveal();
+                    }, 200);
+                }
+                progress.style.width = width + '%';
+            }, 100);
+        });
+
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const html = document.documentElement;
+        themeToggle.addEventListener('click', () => {
+            html.classList.toggle('dark');
+            const icon = themeToggle.querySelector('.material-symbols-outlined');
+            icon.textContent = html.classList.contains('dark') ? 'dark_mode' : 'light_mode';
+        });
+
+        // Scroll Reveal
+        function reveal() {
+            const reveals = document.querySelectorAll('.scroll-reveal');
+            reveals.forEach(el => {
+                const windowHeight = window.innerHeight;
+                const elementTop = el.getBoundingClientRect().top;
+                const elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    el.classList.add('visible');
+                }
+            });
+        }
+        window.addEventListener('scroll', reveal);
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('topNav');
+            const btt = document.getElementById('backToTop');
+            if (window.scrollY > 50) {
+                nav.classList.add('md:py-2');
+                btt.classList.remove('opacity-0', 'translate-y-10');
+            } else {
+                nav.classList.remove('md:py-2');
+                btt.classList.add('opacity-0', 'translate-y-10');
+            }
+        });
+
+        // Ripple Effect
+        document.querySelectorAll('.ripple').forEach(button => {
+            button.addEventListener('mousedown', function(e) {
+                const circle = document.createElement('span');
+                const diameter = Math.max(this.clientWidth, this.clientHeight);
+                const radius = diameter / 2;
+
+                circle.style.width = circle.style.height = `${diameter}px`;
+                circle.style.left = `${e.clientX - (this.offsetLeft + radius)}px`;
+                circle.style.top = `${e.clientY - (this.offsetTop + radius)}px`;
+                circle.classList.add('ripple-effect');
+
+                const ripple = this.getElementsByClassName('ripple-effect')[0];
+                if (ripple) { ripple.remove(); }
+                this.appendChild(circle);
+            });
+        });
+
+        // FAQ Toggle
+        function toggleFaq(btn) {
+            const content = btn.nextElementSibling;
+            const icon = btn.querySelector('.material-symbols-outlined');
+            const isOpen = content.style.maxHeight !== '0px' && content.style.maxHeight !== '';
+            
+            // Close all others
+            document.querySelectorAll('.faq-content').forEach(c => c.style.maxHeight = '0px');
+            document.querySelectorAll('.faq-content').previousElementSibling?.querySelector('.material-symbols-outlined')?.classList.remove('rotate-180');
+            
+            if (!isOpen) {
+                content.style.maxHeight = content.scrollHeight + 'px';
+                icon.classList.add('rotate-180');
+            } else {
+                content.style.maxHeight = '0px';
+                icon.classList.remove('rotate-180');
+            }
+        }
+
+        // Back to top click
+        document.getElementById('backToTop').addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body></html>
+</body>
+</html>
